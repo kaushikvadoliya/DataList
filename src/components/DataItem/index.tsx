@@ -1,21 +1,35 @@
-import { View, Text } from 'react-native';
-import React from 'react';
-import { User } from '../../screens/DataScreen/type';
+/* eslint-disable react-native/no-inline-styles */
+import { View, Text, TouchableOpacity } from 'react-native';
+import React, { ReactNode } from 'react';
 import { useColors } from '../../utils/color';
 import styles from './style';
 
 type DataType = {
-  user: User;
+  onPress: () => void;
+  children: ReactNode;
 };
 
-const DataItem = ({ user }: DataType) => {
+const DataItem = ({ onPress, children }: DataType) => {
   const colors = useColors();
 
   if (!colors) return null;
   return (
     <View style={[styles.mainContainer, { backgroundColor: colors.white }]}>
-      <Text style={[styles.name, { color: colors.black }]}>{user.name}</Text>
-      <Text style={[styles.email, { color: colors.black }]}>{user.email}</Text>
+      {children}
+      <TouchableOpacity
+        style={{
+          backgroundColor: colors.black,
+          height: 40,
+          width: 70,
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: 10,
+          borderRadius: 14,
+        }}
+        onPress={onPress}
+      >
+        <Text style={{ color: colors.white }}>Delete</Text>
+      </TouchableOpacity>
     </View>
   );
 };

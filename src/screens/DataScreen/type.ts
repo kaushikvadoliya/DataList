@@ -3,11 +3,6 @@ export type User = {
   name: string;
   email: string;
   phone: string;
-  age: number;
-  gender: 'Male' | 'Female' | 'Other';
-  city: string;
-  country: string;
-  isActive: boolean;
 };
 
 export const users: User[] = [
@@ -16,54 +11,89 @@ export const users: User[] = [
     name: 'Amit Sharma',
     email: 'amit.sharma@example.com',
     phone: '+91 9876543210',
-    age: 24,
-    gender: 'Male',
-    city: 'Mumbai',
-    country: 'India',
-    isActive: true,
   },
   {
     id: 2,
     name: 'Priya Verma',
     email: 'priya.verma@example.com',
     phone: '+91 9123456789',
-    age: 22,
-    gender: 'Female',
-    city: 'Delhi',
-    country: 'India',
-    isActive: false,
   },
   {
     id: 3,
     name: 'Rahul Mehta',
     email: 'rahul.mehta@example.com',
     phone: '+91 9988776655',
-    age: 26,
-    gender: 'Male',
-    city: 'Bangalore',
-    country: 'India',
-    isActive: true,
   },
   {
     id: 4,
     name: 'Sneha Kapoor',
     email: 'sneha.kapoor@example.com',
     phone: '+91 9011223344',
-    age: 23,
-    gender: 'Female',
-    city: 'Hyderabad',
-    country: 'India',
-    isActive: true,
   },
   {
     id: 5,
     name: 'Arjun Patel',
     email: 'arjun.patel@example.com',
     phone: '+91 9765432109',
-    age: 25,
-    gender: 'Male',
-    city: 'Ahmedabad',
-    country: 'India',
-    isActive: false,
+  },
+];
+
+export type Movie = {
+  title: string;
+  year: number;
+  director: string;
+  duration: string;
+  genres: string[];
+  rating: number;
+};
+
+export const movies: Movie[] = [
+  {
+    title: 'Forrest Gump',
+    year: 1994,
+    director: 'Robert Zemeckis',
+    duration: '2h 22min',
+    genres: ['Drama', 'Romance'],
+    rating: 8.8,
+  },
+  {
+    title: 'Inception',
+    year: 2010,
+    director: 'Christopher Nolan',
+    duration: '2h 28min',
+    genres: ['Action', 'Sci-Fi', 'Thriller'],
+    rating: 8.8,
+  },
+  {
+    title: 'Fight Club',
+    year: 1999,
+    director: 'David Fincher',
+    duration: '2h 19min',
+    genres: ['Drama'],
+    rating: 8.8,
+  },
+  {
+    title: 'The Matrix',
+    year: 1999,
+    director: 'Lana Wachowski, Lilly Wachowski',
+    duration: '2h 16min',
+    genres: ['Action', 'Sci-Fi'],
+    rating: 8.7,
+  },
+  {
+    title: 'Goodfellas',
+    year: 1990,
+    director: 'Martin Scorsese',
+    duration: '2h 26min',
+    genres: ['Biography', 'Crime', 'Drama'],
+    rating: 8.7,
+  },
+  {
+    title: 'Parasite',
+    year: 2019,
+    director: 'Bong Joon Ho',
+    duration: '2h 12min',
+    genres: ['Comedy', 'Drama', 'Thriller'],
+    rating: 8.5,
   },
 ];

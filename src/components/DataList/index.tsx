@@ -1,19 +1,31 @@
-import React from 'react';
+import React, { ReactElement } from 'react';
 import { FlatList, FlatListProps } from 'react-native';
-import { User } from '../../screens/DataScreen/type';
 import { StyleSheet } from 'react-native';
+import DataItem from '../DataItem';
 
-export type DataListProps = {
-  data: User[];
-} & FlatListProps<User>;
+type DataListProps<T> = {
+  data: T[];
+  deleteItem: (id: number) => void;
+  renderListItem: ({ item, index }: { item: T; index: number }) => ReactElement;
+} & Omit<FlatListProps<T>, 'data' | 'renderItem'>;
 
-const DataList = ({ data, ...rest }: DataListProps) => {
+const DataList = <T extends { id: number }>({
+  data,
+  renderListItem,
+  deleteItem,
+}: DataListProps<T>) => {
   return (
     <FlatList
+      showsVerticalScrollIndicator={false}
       data={data}
-      keyExtractor={item => item.id.toString()}
+      renderItem={({ item, index }) => {
+        return (
+          <DataItem onPress={() => deleteItem(item.id)}>
+            {renderListItem({ item, index })}
+          </DataItem>
+        );
+      }}
       contentContainerStyle={styles.flatList}
-      {...rest}
     />
   );
 };

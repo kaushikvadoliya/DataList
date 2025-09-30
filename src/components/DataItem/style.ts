@@ -4,8 +4,10 @@ const styles = StyleSheet.create({
   mainContainer: {
     paddingHorizontal: 10,
     paddingVertical: 14,
-    marginHorizontal: 16,
     borderRadius: 20,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   name: {
     fontSize: 20,
