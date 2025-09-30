@@ -1,20 +1,19 @@
 import React from 'react';
-import { FlatList } from 'react-native';
+import { FlatList, FlatListProps } from 'react-native';
 import { User } from '../../screens/DataScreen/type';
-import DataItem from '../DataItem';
 import { StyleSheet } from 'react-native';
 
-type DataListProps = {
+export type DataListProps = {
   data: User[];
-};
+} & FlatListProps<User>;
 
-const DataList = ({ data }: DataListProps) => {
+const DataList = ({ data, ...rest }: DataListProps) => {
   return (
     <FlatList
       data={data}
       keyExtractor={item => item.id.toString()}
-      renderItem={({ item }) => <DataItem user={item} />}
       contentContainerStyle={styles.flatList}
+      {...rest}
     />
   );
 };

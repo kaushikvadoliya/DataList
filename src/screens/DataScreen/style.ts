@@ -13,10 +13,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 6,
   },
-  flatList: {
-    gap: 14,
-    marginTop: 20,
-  },
   mainContainer: {
     flex: 1,
   },
