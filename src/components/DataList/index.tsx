@@ -6,6 +6,7 @@ import DataItem from '../DataItem';
 type DataListProps<T> = {
   data: T[];
   deleteItem: (id: number) => void;
+  updateItem: (item: T) => void;
   renderListItem: ({ item, index }: { item: T; index: number }) => ReactElement;
 } & Omit<FlatListProps<T>, 'data' | 'renderItem'>;
 
@@ -13,6 +14,7 @@ const DataList = <T extends { id: number }>({
   data,
   renderListItem,
   deleteItem,
+  updateItem,
 }: DataListProps<T>) => {
   return (
     <FlatList
@@ -20,7 +22,10 @@ const DataList = <T extends { id: number }>({
       data={data}
       renderItem={({ item, index }) => {
         return (
-          <DataItem onPress={() => deleteItem(item.id)}>
+          <DataItem
+            onPress={() => deleteItem(item.id)}
+            onUpdate={() => updateItem(item)}
+          >
             {renderListItem({ item, index })}
           </DataItem>
         );

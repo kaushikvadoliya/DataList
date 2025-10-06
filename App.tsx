@@ -1,22 +1,28 @@
 /* eslint-disable react-native/no-inline-styles */
 import React from 'react';
-import { NavigationContainer } from '@react-navigation/native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import StackNavigation from './src/navigation/StackNavigation';
-import { ThemeProvider } from './src/screens/ThemeProviderScreen/themes';
+import MainStack from './src/navigation/MainStack';
+import { NavigationContainer } from '@react-navigation/native';
+import { ThemeProvider } from './src/styles/themes';
 import { useColorScheme } from 'react-native';
+import { Provider } from 'react-redux';
+import store from './src/redux/store/store';
+import { ThemeProvider as AppThemeProvider } from './src/context/colorContext';
 
 const App = () => {
   const colorScheme = useColorScheme();
-
   return (
-    <SafeAreaProvider style={{ flex: 1 }}>
-      <ThemeProvider initialTheme={colorScheme === 'dark' ? 'dark' : 'light'}>
-        <NavigationContainer>
-          <StackNavigation />
-        </NavigationContainer>
-      </ThemeProvider>
-    </SafeAreaProvider>
+    <Provider store={store}>
+      <SafeAreaProvider style={{ flex: 1 }}>
+        <ThemeProvider initialTheme={colorScheme === 'dark' ? 'dark' : 'light'}>
+          <AppThemeProvider>
+            <NavigationContainer>
+              <MainStack />
+            </NavigationContainer>
+          </AppThemeProvider>
+        </ThemeProvider>
+      </SafeAreaProvider>
+    </Provider>
   );
 };
 

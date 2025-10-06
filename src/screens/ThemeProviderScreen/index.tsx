@@ -1,21 +1,24 @@
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
-import { useStyleThemed } from './themes';
+import { Button, Text, TouchableOpacity, View } from 'react-native';
+import { useStyleThemed } from '../../styles/themes';
 import styles from './style';
 import {
   useTheme,
   useThemeDispatch,
 } from '@pavelgric/react-native-theme-provider';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useNavigation } from '@react-navigation/native';
+import { Route } from '../../navigation/Route';
 
 const ThemeProviderScreen = () => {
   const themeStyles = useStyleThemed(styles);
   const { selectedTheme } = useTheme();
   const { setTheme } = useThemeDispatch();
+  const navigation = useNavigation<any>();
 
   return (
-    <SafeAreaView>
-      <View style={themeStyles.container}>
+    <SafeAreaView style={themeStyles.container}>
+      <View>
         <Text style={themeStyles.text}>Hello world</Text>
       </View>
       <TouchableOpacity
@@ -27,6 +30,10 @@ const ThemeProviderScreen = () => {
       >
         <Text style={themeStyles.buttonText}>Change theme</Text>
       </TouchableOpacity>
+      <Button
+        onPress={() => navigation.navigate(Route.ProfileScreen)}
+        title="next page"
+      />
     </SafeAreaView>
   );
 };

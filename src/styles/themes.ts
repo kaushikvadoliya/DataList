@@ -1,16 +1,25 @@
 import { initThemeProvider } from '@pavelgric/react-native-theme-provider';
-
-const lightTheme = {
+type colorTheme = {
   colors: {
-    primary: 'lightgrey',
-    surface: 'black',
+    primary: string;
+    surface: string;
+    text: string;
+  };
+};
+
+const lightTheme: colorTheme = {
+  colors: {
+    primary: '#f5f5f5',
+    surface: 'white',
+    text: 'black',
   },
 };
 
-const darkTheme = {
+const darkTheme: colorTheme = {
   colors: {
-    primary: 'dimgrey',
-    surface: 'white',
+    primary: '#202020',
+    surface: 'black',
+    text: 'white',
   },
 };
 

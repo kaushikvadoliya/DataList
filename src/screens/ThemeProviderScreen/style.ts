@@ -1,10 +1,9 @@
-import { createStyle } from './themes';
+import { createStyle } from '../../styles/themes';
 
 const styles = createStyle(themes => ({
   container: {
     backgroundColor: themes.colors.primary,
     flex: 1,
-    marginHorizontal: 16,
   },
   text: {
     color: themes.colors.surface,
