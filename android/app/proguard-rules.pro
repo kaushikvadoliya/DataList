@@ -8,3 +8,9 @@
 #   http://developer.android.com/guide/developing/tools/proguard.html
 
 # Add any project specific keep options here:
+
+# React Native Config
+-keep class com.lugg.ReactNativeConfig.ReactNativeConfigPackage { *; }
+-keep class com.lugg.ReactNativeConfig.ReactNativeConfigModule { *; }
+
+-keep class com.com.datalist.BuildConfig { *; }

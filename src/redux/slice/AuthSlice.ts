@@ -26,7 +26,7 @@ export const fetchToken = createAsyncThunk(
     if (respone.ok) {
       console.log(data);
     } else {
-      console.log('error is occured');
+      console.log('');
     }
   },
 );

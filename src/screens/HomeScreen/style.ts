@@ -24,7 +24,6 @@ const themeStyle = createStyle(theme => ({
     justifyContent: 'center',
   },
   buttonText: {
-    paddingVertical: 16,
     borderRadius: 20,
     textAlign: 'center',
     fontSize: 20,
