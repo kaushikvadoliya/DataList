@@ -21,6 +21,7 @@ import {
   useTheme,
   useThemeDispatch,
 } from '@pavelgric/react-native-theme-provider';
+import Skeleton from '../../components/Skeleton';
 
 const HomeScreen = () => {
   const [task, setTask] = useState('');
@@ -29,6 +30,11 @@ const HomeScreen = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { selectedTheme } = useTheme();
   const { setTheme } = useThemeDispatch();
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    setTimeout(() => setLoading(false), 5000);
+  }, []);
 
   const todos: Todo[] = useSelector<RootState, Todo[]>(
     state => state.Todo.todos,
@@ -87,30 +93,34 @@ const HomeScreen = () => {
           <Text style={styles.buttonText}>Add</Text>
         </TouchableOpacity>
       </View>
-      <DataList<Todo>
-        data={todos}
-        renderListItem={({ item, index }) => (
-          <View key={index}>
-            <View>
-              <View style={styles.firstContainer}>
-                <Text style={styles.text}>({item.id})</Text>
-                <Text style={[styles.text, { width: '75%', marginLeft: 10 }]}>
-                  {item.title}
-                </Text>
-              </View>
-              <View style={styles.secondContainer}>
-                {item.completed ? (
-                  <Text style={styles.text}>Completed : yes</Text>
-                ) : (
-                  <Text style={styles.text}>compeleted : No</Text>
-                )}
+      {loading ? (
+        <Skeleton />
+      ) : (
+        <DataList<Todo>
+          data={todos}
+          renderListItem={({ item, index }) => (
+            <View key={index}>
+              <View>
+                <View style={styles.firstContainer}>
+                  <Text style={styles.text}>({item.id})</Text>
+                  <Text style={[styles.text, { width: '75%', marginLeft: 10 }]}>
+                    {item.title}
+                  </Text>
+                </View>
+                <View style={styles.secondContainer}>
+                  {item.completed ? (
+                    <Text style={styles.text}>Completed : yes</Text>
+                  ) : (
+                    <Text style={styles.text}>compeleted : No</Text>
+                  )}
+                </View>
               </View>
             </View>
-          </View>
-        )}
-        deleteItem={id => dispatch(deleteTodos(id))}
-        updateItem={item => updateHandler(item)}
-      />
+          )}
+          deleteItem={id => dispatch(deleteTodos(id))}
+          updateItem={item => updateHandler(item)}
+        />
+      )}
     </SafeAreaView>
   );
 };

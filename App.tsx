@@ -4,7 +4,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import MainStack from './src/navigation/MainStack';
 import { NavigationContainer } from '@react-navigation/native';
 import { ThemeProvider } from './src/styles/themes';
-import { Text, useColorScheme } from 'react-native';
+import { useColorScheme } from 'react-native';
 import { Provider } from 'react-redux';
 import store from './src/redux/store/store';
 import { ThemeProvider as AppThemeProvider } from './src/context/colorContext';
@@ -21,9 +21,6 @@ const App = () => {
         <ThemeProvider initialTheme={colorScheme === 'dark' ? 'dark' : 'light'}>
           <AppThemeProvider>
             <NavigationContainer>
-              <Text style={{ alignSelf: 'center', paddingTop: 40 }}>
-                {Config.ENVIRONMENT ? Config.ENVIRONMENT : 'Hello world'}
-              </Text>
               <MainStack />
             </NavigationContainer>
           </AppThemeProvider>
